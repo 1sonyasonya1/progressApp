@@ -1,0 +1,218 @@
+:root {
+    --beige: #f6f3e9;
+    --green: #dff5e5;
+    --blue: #e6eefc;
+    --violet: #ece9f8;
+    --lightbeige: #f1f1eb;
+
+    --surface: #fdfdfc;
+    --text: #2c3440;
+    --backdrop: rgba(44, 52, 64, 0.28);
+    --shadow: rgba(44, 52, 64, 0.12);
+    --radius: 5px;
+    --border-color: #505e6e;
+    --border: 1px solid var(--border-color);
+
+    --green: #b7eba1;
+    --progress-yellow: #eed37b;
+    --progress-red: #d85151;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--lightbeige);
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.heading {
+    margin-bottom: 1rem;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -1rem;
+}
+
+.row .card {
+    width: calc(960px / 3);
+    flex-grow: 1;
+    margin-bottom: 1rem;
+    margin-right: 1rem;
+}
+
+.card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    transition: .4s box-shadow;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    border: var(--border);
+}
+
+.card.done {
+    background-color: var(--green);
+    color: var(--text);
+}
+
+.card:hover {
+    cursor: pointer;
+    box-shadow: 4px 4px 8px var(--shadow);
+}
+
+.progress{
+    margin: 0 auto;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    position: relative;
+    left: 0;
+    right: 0;
+    height: 30px;
+    border: var(--border);
+    border-radius: var(--radius);
+    background-color: var(--beige);
+}
+
+.progress-value {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: var(--green);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius);
+    transition: 0.5 width;
+
+} 
+
+.modal {
+    display: none;
+}
+
+.modal.open {
+    display: block;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    width: 500px;
+    background-color: var(--surface);
+    z-index: 200;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+}
+
+.modal h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.modal p {
+    margin-bottom: 1rem;
+}
+
+.modal hr {
+    margin-bottom: 1rem;
+    border: none;
+    height: 2px;
+    background: var(--border-color);
+}
+
+.modal.open + .modal-backdrop {
+    display: block;
+}
+
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background: var(--backdrop);
+}
+
+.empty {
+    margin-bottom: 2rem;
+    color: var(--blue);
+}
+
+form-control label{
+    font-size: 14px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.form-control input, .form-control textarea {
+    display: block;
+    width: 50%;
+    border: var(--border);
+    resize: none;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius);
+    background: var(--lightbeige);
+    font-family: inherit;
+    transition: .22s background;
+    outline: none;
+}
+
+.form-control input:focus,
+.form-control textarea:focus {
+    background: var(--surface);
+}
+
+.form-control input.invalid,
+.form-control textarea.invalid {
+    animation: validate 2s;
+}
+
+@keyframes validate {
+    0% {
+        border: 1px solid var(--progress-red);
+    }
+    50% {
+        border: 1px solid var(--progress-red);
+    }
+    100% {
+        border: var(--border);
+    }
+
+} 
+
+.btn {
+    font-family: inherit;
+    padding: .7rem 2rem;
+    border: 1px solid #d3def2;
+    background: #e9f0fd;
+    border-radius: var(--radius);
+    transition: .3s background;
+    color: var(--text);
+}
+
+.btn:focus {
+    outline: none;
+}
+
+.btn:hover {
+    background-color: #dee8fb;
+    cursor: pointer;
+}
